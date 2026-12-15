@@ -152,6 +152,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 .nav-search-label{letter-spacing:.08em;text-transform:uppercase}
 .nav-search-kbd{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:1px 4px;font-size:0.6rem;color:var(--text-muted)}
 .hamburger-line{display:block;width:22px;height:2px;background:var(--text-primary);border-radius:1px;transition:all .25s cubic-bezier(.4,0,.2,1);transform-origin:center}
+.nav-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:10px;box-sizing:border-box}/* three stacked lines, 44 px tap area (Accessibility W4, Dec 15, 2026) */
 .nav-toggle.open .hamburger-line:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav-toggle.open .hamburger-line:nth-child(2){opacity:0;transform:scaleX(0)}
 .nav-toggle.open .hamburger-line:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -159,6 +160,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 .mega-menu.open{pointer-events:all;visibility:visible}
 .mega-menu-backdrop{position:absolute;inset:0;background:rgba(8,8,16,.75);opacity:0;transition:opacity .25s}
 .mega-menu.open .mega-menu-backdrop{opacity:1}
+.mega-menu-inner{position:relative;z-index:1;height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--deep);padding:var(--s8) var(--s6)}/* solid panel above the backdrop, so the page does not show through (Dec 15, 2026) */
 .mega-menu.open .mega-menu-inner{transform:translateY(0);opacity:1}
 .mega-menu-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s8);padding-bottom:var(--s4);border-bottom:1px solid var(--border)}
 .mega-menu-title{font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-muted)}
@@ -1430,7 +1432,7 @@ body { overflow-x: hidden; }
       <span class="nav-search-label">Search</span>
       <kbd class="nav-search-kbd">&#8984;K</kbd>
     </button>
-    <button class="nav-toggle" id="nav-toggle-btn" onclick="window.toggleMegaMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mega-menu">
+    <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mega-menu">
       <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
     </button>
   </div>
